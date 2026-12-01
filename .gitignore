@@ -1,0 +1,9 @@
+# IDEs
+.idea
+.vscode
+
+# MACS
+.DS_Store
+
+build/
+cmake-build-*/
