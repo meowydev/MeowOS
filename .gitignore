@@ -1,6 +1,10 @@
 # IDEs
-.idea
-.vscode
+# I OPENED THE .IDEA FOLDER TO THE GIT CUZ IT HAS THE PROPER BUILD SYSTEM SETUP!
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources.local.xml
+# but only kinda
 
 # MACS
 .DS_Store
