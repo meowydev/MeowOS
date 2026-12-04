@@ -6,3 +6,5 @@ project(MeowOS LANGUAGES C ASM_NASM)
 
 add_subdirectory(MWBootLicker)
 add_subdirectory(MWOS)
+
+target_link_libraries(MWOS PRIVATE MWBootLicker)
