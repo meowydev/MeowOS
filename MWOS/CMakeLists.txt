@@ -25,3 +25,4 @@ target_link_options(MWOS PRIVATE
 set_property(TARGET MWOS APPEND PROPERTY
         LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/linker.ld"
 )
+
