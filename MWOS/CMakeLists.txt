@@ -2,6 +2,8 @@ add_executable(MWOS
         src/kernel.c
 )
 
+target_link_libraries(MWOS PRIVATE MWBootLicker)
+
 set_target_properties(MWOS PROPERTIES
         OUTPUT_NAME "MWOS"
         SUFFIX ".elf"
@@ -13,6 +15,7 @@ target_compile_options(MWOS PRIVATE
         -fno-pic
         -fno-pie
         -mno-red-zone
+        -mcmodel=kernel
 )
 
 target_link_options(MWOS PRIVATE
