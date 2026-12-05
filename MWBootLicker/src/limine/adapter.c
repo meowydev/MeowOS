@@ -57,7 +57,7 @@ bool mwboot_limine_init(MWOS_LEMONDEVICE* lemondevice)
     {
         return false;
     }
-
+    // just copy all of it there
     lemondevice->framebuffer_address = framebuffer->address;
     lemondevice->framebuffer_width = framebuffer->width;
     lemondevice->framebuffer_height = framebuffer->height;

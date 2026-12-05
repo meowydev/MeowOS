@@ -1,5 +1,6 @@
 add_library(MWBootLicker STATIC
         src/limine/adapter.c
+        src/mwboot.c
 )
 
 target_include_directories(MWBootLicker
