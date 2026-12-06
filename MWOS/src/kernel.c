@@ -31,7 +31,7 @@ void kernel_main(void)
     {
         for (uint64_t j = 0; j < 100 && j < lemondevice.framebuffer_width; j++)
         {
-            draw_char(50, 50, 'C', HEX(00ffff));
+            draw_string(50, 50, "HELLO WORLD", HEX(00ffff));
         }
     }
 

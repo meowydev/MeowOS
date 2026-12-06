@@ -8,5 +8,6 @@
 #include <mwboot.h>
 
 void draw_char(uint64_t x, uint64_t y, char c,uint32_t color);
+void draw_string(uint64_t x, uint64_t y, const char *str, uint32_t color);
 
 #endif //MEOWOS_TEXT_H
