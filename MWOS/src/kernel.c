@@ -7,6 +7,7 @@
 #include "debug.h"
 #include "graphics.h"
 #include "console.h"
+#include "drivers/ps2keyboard/keyboard.h"
 
 
 void kernel_main(void)
@@ -28,17 +29,13 @@ void kernel_main(void)
         HALT;
     }
 
-    for (uint64_t i = 0; i < 100 && i < lemondevice.framebuffer_height; i++)
+    while (1)
     {
-        for (uint64_t j = 0; j < 100 && j < lemondevice.framebuffer_width; j++)
+        char key = keyboard_read();
+
+        if (key != 0)
         {
-            console_print("Hello, world of fresh tic tac mints", HEX(00ffff));
+            console_putchar(key,HEX(00ffff));
         }
     }
-
-    debug_print("Finished drawing");
-
-    // and halt for good measure
-
-    HALT;
 }
