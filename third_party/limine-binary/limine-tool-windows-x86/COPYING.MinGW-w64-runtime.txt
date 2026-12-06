@@ -206,7 +206,6 @@ is preserved.
 
         *       *       *       *       *       *       *
 
-FIXME: Cephes math lib
 Copyright (C) 1984-1998 Stephen L. Moshier
 
 It sounds vague, but as to be found at
