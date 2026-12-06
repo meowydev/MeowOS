@@ -4,6 +4,9 @@ add_executable(MWOS
         src/graphics.h
         src/debug.c
         src/debug.h
+        src/text.c
+        src/text.h
+        src/fonts/bitmap.h
 )
 
 target_link_libraries(MWOS PRIVATE MWBootLicker)

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "debug.h"
 #include "graphics.h"
+#include "text.h"
 
 void kernel_main(void)
 {
@@ -30,7 +31,7 @@ void kernel_main(void)
     {
         for (uint64_t j = 0; j < 100 && j < lemondevice.framebuffer_width; j++)
         {
-            draw_pixel(i, j, HEX(00ffff));
+            draw_char(50, 50, 'C', HEX(00ffff));
         }
     }
 
