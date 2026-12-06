@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 typedef struct
 {
@@ -18,5 +19,8 @@ typedef struct
 } MWOS_LEMONDEVICE;
 
 bool mwboot_init(MWOS_LEMONDEVICE* lemondevice);
+
+#define HALT while (1) { __asm__ volatile ("hlt"); }
+
 
 #endif //MEOWOS_MWBOOT_H
