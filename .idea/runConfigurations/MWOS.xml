@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MWOS" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="-machine q35 -accel tcg -cpu qemu64 -m 256M -drive if=pflash,format=raw,readonly=on,file=&quot;/opt/homebrew/opt/qemu/share/qemu/edk2-x86_64-code.fd&quot; -drive format=raw,file=build/MeowOS.img -no-reboot -no-shutdown -debugcon stdio" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" CONFIG_NAME="Debug" RUN_PATH="/opt/homebrew/opt/qemu/bin/qemu-system-x86_64" EXPLICIT_BUILD_TARGET_NAME="all">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      <option name="ToolBeforeRunTask" enabled="true" actionId="Tool_External Tools_imaging" />
+    </method>
+  </configuration>
+</component>

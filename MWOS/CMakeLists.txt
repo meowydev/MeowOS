@@ -2,6 +2,8 @@ add_executable(MWOS
         src/kernel.c
 )
 
+target_link_libraries(MWOS PRIVATE MWBootLicker)
+
 set_target_properties(MWOS PROPERTIES
         OUTPUT_NAME "MWOS"
         SUFFIX ".elf"
@@ -13,6 +15,10 @@ target_compile_options(MWOS PRIVATE
         -fno-pic
         -fno-pie
         -mno-red-zone
+        -mcmodel=kernel
+        -mno-sse
+        -mno-sse2
+        -mno-mmx
 )
 
 target_link_options(MWOS PRIVATE
@@ -25,3 +31,4 @@ target_link_options(MWOS PRIVATE
 set_property(TARGET MWOS APPEND PROPERTY
         LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/linker.ld"
 )
+
