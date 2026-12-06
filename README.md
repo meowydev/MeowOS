@@ -2,7 +2,7 @@
 MeowOS Whisker 1.x.x
 
 ## What is MeowOS?
-Its a custom OS that was built to be customizable and extensible. In future we plan for Windows Linux macOS app support and other.
+Its a custom OS that was built to be customizable and extensible.
 
 ## What cool do we have?
 TODO
