@@ -30,7 +30,7 @@ void kernel_main(void)
     {
         for (uint64_t j = 0; j < 100 && j < lemondevice.framebuffer_width; j++)
         {
-            pixel[i * stride + j] = 0xFF0000FF;
+            draw_pixel(i, j, HEX(00ffff));
         }
     }
 

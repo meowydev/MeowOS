@@ -6,7 +6,10 @@
 #include "graphics.h"
 
 static volatile uint32_t* framebuffer;
+static int64_t screen_height;
+static uint64_t screen_width;
 static uint64_t stride;
+static bool init = false;
 
 bool framebuffer_init(const MWOS_LEMONDEVICE *device)
 {
@@ -26,8 +29,27 @@ bool framebuffer_init(const MWOS_LEMONDEVICE *device)
         return false;
     }
 
-    framebuffer = (uint32_t*)device->framebuffer_address;
+    framebuffer = (volatile uint32_t*)device->framebuffer_address;
     stride = device->framebuffer_pitch / sizeof(uint32_t);
+    screen_width = device->framebuffer_width;
+    screen_height = device->framebuffer_height;
+
+    init = true;
 
     return true;
+}
+
+void draw_pixel(uint64_t x, uint64_t y, uint32_t color)
+{
+    if (!init)
+    {
+        return;
+    }
+
+    if (x >= screen_width || y >= screen_height)
+    {
+        return;
+    }
+
+    framebuffer[y * stride + x] = color;
 }
