@@ -4,6 +4,8 @@
 
 #include "mash.h"
 #include <mwboot.h>
+
+#include "commands.h"
 #include "../src/console.h"
 #include "../src/log.h"
 #include "../lib/stringtools.h"
@@ -13,7 +15,18 @@ static uint64_t input_length = 0;
 
 static void mash_execute(const char* command)
 {
+    if (command == NULL || command[0] == '\0')
+        return;
 
+    for (size_t i = 0; i < command_count; i++)
+    {
+        if (streql(command, commands[i].name))
+        {
+            commands[i].handler();
+            return;
+        }
+    }
+    console_print("Unknown command\n", WHITE);
 }
 
 
@@ -46,7 +59,7 @@ void mash_input(char c)
     {
         input_buffer[input_length] = '\0';
         console_putchar('\n', WHITE);
-        console_print(input_buffer, WHITE);
+        mash_execute(input_buffer);
         console_putchar('\n', WHITE);
         input_length = 0;
         mash_prompt();
