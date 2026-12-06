@@ -4,6 +4,7 @@
 
 #include <mwboot.h>
 #include "graphics.h"
+#include "log.h"
 
 static volatile uint32_t* framebuffer;
 static int64_t screen_height;
