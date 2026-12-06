@@ -16,6 +16,9 @@ target_compile_options(MWOS PRIVATE
         -fno-pie
         -mno-red-zone
         -mcmodel=kernel
+        -mno-sse
+        -mno-sse2
+        -mno-mmx
 )
 
 target_link_options(MWOS PRIVATE
