@@ -7,6 +7,8 @@ add_executable(MWOS
         src/text.c
         src/text.h
         src/fonts/bitmap.h
+        src/console.c
+        src/console.h
 )
 
 target_link_libraries(MWOS PRIVATE MWBootLicker)

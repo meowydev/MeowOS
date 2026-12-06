@@ -6,7 +6,8 @@
 #include <stddef.h>
 #include "debug.h"
 #include "graphics.h"
-#include "text.h"
+#include "console.h"
+
 
 void kernel_main(void)
 {
@@ -31,7 +32,7 @@ void kernel_main(void)
     {
         for (uint64_t j = 0; j < 100 && j < lemondevice.framebuffer_width; j++)
         {
-            draw_string(50, 50, "HELLO WORLD", HEX(00ffff));
+            console_print("Hello, world of fresh tic tac mints", HEX(00ffff));
         }
     }
 
