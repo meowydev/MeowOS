@@ -3,6 +3,9 @@
 //
 
 #include <mwboot.h>
+#include <stddef.h>
+
+#define HALT while (1) { __asm__ volatile ("hlt"); }
 
 void kernel_main(void)
 {
@@ -10,16 +13,32 @@ void kernel_main(void)
 
     if (!mwboot_init(&lemondevice))
     {
-        while (1)
+        HALT;
+    }
+
+    // Verify framebuffer
+    if (lemondevice.framebuffer_address == NULL)
+    {
+        HALT;
+    }
+
+    if (lemondevice.framebuffer_bpp != 32)
+    {
+        HALT;
+    }
+
+    volatile uint32_t* pixel = (uint32_t*)lemondevice.framebuffer_address;
+    uint64_t stride = lemondevice.framebuffer_pitch / sizeof(uint32_t);
+
+    for (uint64_t i = 0; i < 100 && i < lemondevice.framebuffer_height; i++)
+    {
+        for (uint64_t j = 0; j < 100 && i < lemondevice.framebuffer_width; j++)
         {
-            __asm__ volatile ("hlt"); // halted successfuly os died
+            pixel[i * stride + j] = 0xFF0000FF;
         }
     }
 
     // and halt for good measure
 
-    while (1)
-    {
-        __asm__ volatile ("hlt");
-    }
+    HALT;
 }
