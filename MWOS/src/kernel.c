@@ -4,22 +4,8 @@
 
 #include <mwboot.h>
 #include <stddef.h>
-
-#define HALT while (1) { __asm__ volatile ("hlt"); }
-
-void debug_char(char character)
-{
-    __asm__ volatile ("outb %0, %1" :: "a"((uint8_t)character), "Nd"((uint16_t)0xE9));
-}
-
-void debug_print(const char* string)
-{
-    for (int i = 0; string[i] != '\0'; i++)
-    {
-        debug_char(string[i]);
-    }
-    debug_char('\n');
-}
+#include "debug.h"
+#include "graphics.h"
 
 void kernel_main(void)
 {
@@ -35,25 +21,10 @@ void kernel_main(void)
         HALT;
     }
 
-    debug_print("lemon device initialized");
-
-    // Verify framebuffer
-    if (lemondevice.framebuffer_address == NULL)
+    if (!framebuffer_init(&lemondevice))
     {
         HALT;
     }
-
-    if (lemondevice.framebuffer_bpp != 32)
-    {
-        HALT;
-    }
-
-    debug_print("framebuffer verified");
-
-    volatile uint32_t* pixel = (uint32_t*)lemondevice.framebuffer_address;
-    uint64_t stride = lemondevice.framebuffer_pitch / sizeof(uint32_t);
-
-    debug_print("Starting to draw");
 
     for (uint64_t i = 0; i < 100 && i < lemondevice.framebuffer_height; i++)
     {

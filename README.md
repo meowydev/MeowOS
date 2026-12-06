@@ -2,10 +2,10 @@
 MeowOS Whisker 1.x.x
 
 ## What is MeowOS?
-It is a custom operating system designed and developed from scratch. MeowOS is built with a focus on learning and understanding the inner workings of an operating system, as well as providing a platform for experimentation and development.
+Its a custom OS that was built to be customizable and extensible. In future we plan for Windows Linux macOS app support and other.
 
 ## What cool do we have?
-For now nothing. But later we are going to have extensions and more ;3
+TODO
 
 ## Versioning and naming
 We use semantic versioning for MeowOS. The versioning scheme follows the format `MAJOR.MINOR.PATCH`, where:
