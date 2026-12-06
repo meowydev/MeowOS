@@ -11,6 +11,16 @@ static uint64_t cursor_y = 0;
 
 void console_putchar(char c, uint32_t color)
 {
+
+    if (c == '\b')
+    {
+        if (cursor_x == 0)
+            return;
+        cursor_x -= 8;
+        draw_char(cursor_x, cursor_y, 0x7F, 0x00000000);
+        return;
+    }
+
     if (c == '\n')
     {
         cursor_x = 0;

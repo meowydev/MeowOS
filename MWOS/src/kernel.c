@@ -4,20 +4,16 @@
 
 #include <mwboot.h>
 #include <stddef.h>
-#include "debug.h"
 #include "graphics.h"
 #include "console.h"
 #include "drivers/ps2keyboard/keyboard.h"
+#include "log.h"
 
 
 void kernel_main(void)
 {
 
-    debug_print("kernel_main started");
-
     MWOS_LEMONDEVICE lemondevice = {0}; // initialized the lemondevice. i hate lemons
-
-    debug_print("lemon device created");
 
     if (!mwboot_init(&lemondevice))
     {
@@ -29,13 +25,20 @@ void kernel_main(void)
         HALT;
     }
 
+    log_print(LOG_INFO, "Starting MeowOS");
+    log_print(LOG_OK, "GraphX initialized");
+    log_print(LOG_OK, "Console initialized");
+    log_print(LOG_WARN, "Test warning");
+    log_print(LOG_ERROR, "Test error");
+    log_print(LOG_FATAL, "Test fatal error");
+
     while (1)
     {
         char key = keyboard_read();
 
         if (key != 0)
         {
-            console_putchar(key,HEX(00ffff));
+            console_putchar(key,0x00ffffff);
         }
     }
 }

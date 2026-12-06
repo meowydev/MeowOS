@@ -11,6 +11,8 @@ add_executable(MWOS
         src/console.h
         src/drivers/ps2keyboard/keyboard.c
         src/drivers/ps2keyboard/keyboard.h
+        src/log.c
+        src/log.h
 )
 
 target_link_libraries(MWOS PRIVATE MWBootLicker)
