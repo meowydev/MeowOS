@@ -4,6 +4,7 @@
 .idea/shelf/
 .idea/httpRequests/
 .idea/dataSources.local.xml
+./idea/vcs.xml
 # but only kinda
 
 # MACS
