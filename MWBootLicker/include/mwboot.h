@@ -22,5 +22,6 @@ bool mwboot_init(MWOS_LEMONDEVICE* lemondevice);
 
 #define HALT while (1) { __asm__ volatile ("hlt"); }
 
+#define WHITE 0x00FFFFFF
 
 #endif //MEOWOS_MWBOOT_H

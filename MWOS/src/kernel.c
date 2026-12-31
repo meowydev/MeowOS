@@ -8,6 +8,7 @@
 #include "console.h"
 #include "drivers/ps2keyboard/keyboard.h"
 #include "log.h"
+#include "../mash/mash.h"
 
 
 void kernel_main(void)
@@ -25,12 +26,10 @@ void kernel_main(void)
         HALT;
     }
 
-    log_print(LOG_INFO, "Starting MeowOS");
-    log_print(LOG_OK, "GraphX initialized");
-    log_print(LOG_OK, "Console initialized");
-    log_print(LOG_WARN, "Test warning");
-    log_print(LOG_ERROR, "Test error");
-    log_print(LOG_FATAL, "Test fatal error");
+    log_print(LOG_OK, "Graphics initialized");
+    log_print(LOG_INFO, "OS is ready to go!");
+
+    mash_init();
 
     while (1)
     {
@@ -38,7 +37,7 @@ void kernel_main(void)
 
         if (key != 0)
         {
-            console_putchar(key,0x00ffffff);
+            mash_input(key);
         }
     }
 }

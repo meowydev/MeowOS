@@ -6,6 +6,9 @@
 #include "graphics.h"
 #include "fonts/bitmap.h"
 
+#define CHAR_WIDTH 8
+#define CHAR_HEIGHT 16
+
 void draw_char(uint64_t x, uint64_t y, char c,uint32_t color)
 {
     if (c == '\0')
@@ -18,11 +21,11 @@ void draw_char(uint64_t x, uint64_t y, char c,uint32_t color)
         return;
     }
 
-    const char *bitmap = font8x8_basic[index];
+    const uint8_t *bitmap = font8x16_basic[index];
 
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < CHAR_HEIGHT; i++)
     {
-        for (int j = 0; j < 8; j++)
+        for (int j = 0; j < CHAR_WIDTH; j++)
         {
             uint8_t bit = ((uint8_t)bitmap[i] >> j) & 1;
             if (bit)
@@ -41,6 +44,6 @@ void draw_string(uint64_t x, uint64_t y, const char *str, uint32_t color)
     while (*str)
     {
         draw_char(x, y, *str++, color);
-        x += 8;
+        x += CHAR_WIDTH;
     }
 }
