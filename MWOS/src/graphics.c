@@ -5,6 +5,7 @@
 #include <mwboot.h>
 #include "graphics.h"
 #include "log.h"
+#include "debug.h"
 
 static volatile uint32_t* framebuffer;
 static int64_t screen_height;
@@ -82,6 +83,8 @@ void framebuffer_scroll_up(uint64_t pixels)
             framebuffer[y * stride + x] = 0;
         }
     }
+
+    debug_print("cs");
 }
 
 uint64_t framebuffer_get_width(void)
