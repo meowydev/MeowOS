@@ -54,3 +54,18 @@ void draw_pixel(uint64_t x, uint64_t y, uint32_t color)
 
     framebuffer[y * stride + x] = color;
 }
+
+void framebuffer_scroll_up(uint64_t pixels)
+{
+    
+}
+
+uint64_t framebuffer_get_width(void)
+{
+    return screen_width;
+}
+
+uint64_t framebuffer_get_height(void)
+{
+    return screen_height;
+}
