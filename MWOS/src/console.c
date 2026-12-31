@@ -29,7 +29,11 @@ void console_putchar(char c, uint32_t color)
         return;
     }
 
-
+    if (cursor_x >= framebuffer_get_width())
+    {
+        cursor_x = 0;
+        cursor_y += CHAR_HEIGHT;
+    }
 
     draw_char(cursor_x, cursor_y, c, color);
     cursor_x += CHAR_WIDTH;
