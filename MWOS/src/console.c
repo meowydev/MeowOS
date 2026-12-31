@@ -35,6 +35,12 @@ void console_putchar(char c, uint32_t color)
         cursor_y += CHAR_HEIGHT;
     }
 
+    if (cursor_y >= framebuffer_get_height())
+    {
+        framebuffer_scroll_up(CHAR_HEIGHT);
+        cursor_y += CHAR_HEIGHT;
+    }
+
     draw_char(cursor_x, cursor_y, c, color);
     cursor_x += CHAR_WIDTH;
 }

@@ -57,7 +57,31 @@ void draw_pixel(uint64_t x, uint64_t y, uint32_t color)
 
 void framebuffer_scroll_up(uint64_t pixels)
 {
-    
+    if (!init)
+    {
+        return;
+    }
+
+    if (pixels >= screen_height)
+    {
+        return;
+    }
+
+    for (uint64_t i = 0; i < screen_height - pixels; i++)
+    {
+        for (uint64_t j = 0; j < screen_width; j++)
+        {
+            framebuffer[i * stride + j] = framebuffer[(i + pixels) * stride + j];
+        }
+    }
+
+    for (uint64_t y = screen_height - pixels; y < screen_height; y++)
+    {
+        for (uint64_t x = 0; x < screen_width; x++)
+        {
+            framebuffer[y * stride + x] = 0;
+        }
+    }
 }
 
 uint64_t framebuffer_get_width(void)
