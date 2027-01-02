@@ -21,6 +21,7 @@ add_executable(MWOS
         src/io.h
         src/idt.c
         src/idt.h
+        src/isr.asm
 )
 
 target_link_libraries(MWOS PRIVATE MWBootLicker)
@@ -35,6 +36,7 @@ target_include_directories(MWOS PRIVATE
 )
 
 target_compile_options(MWOS PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:
         -ffreestanding
         -fno-stack-protector
         -fno-pic
@@ -44,6 +46,7 @@ target_compile_options(MWOS PRIVATE
         -mno-sse
         -mno-sse2
         -mno-mmx
+        >
 )
 
 target_link_options(MWOS PRIVATE

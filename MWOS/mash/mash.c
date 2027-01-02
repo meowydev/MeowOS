@@ -65,7 +65,7 @@ static void mash_execute(char* command)
 
 static void mash_prompt(void)
 {
-    console_print("mash> ", WHITE);
+    console_print("mash-dev$ ", WHITE);
 }
 
 void mash_init(void)
