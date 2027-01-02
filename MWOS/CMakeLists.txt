@@ -18,6 +18,9 @@ add_executable(MWOS
         lib/stringtools.h
         mash/commands.c
         mash/commands.h
+        src/io.h
+        src/idt.c
+        src/idt.h
 )
 
 target_link_libraries(MWOS PRIVATE MWBootLicker)
@@ -25,6 +28,10 @@ target_link_libraries(MWOS PRIVATE MWBootLicker)
 set_target_properties(MWOS PROPERTIES
         OUTPUT_NAME "MWOS"
         SUFFIX ".elf"
+)
+
+target_include_directories(MWOS PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 target_compile_options(MWOS PRIVATE

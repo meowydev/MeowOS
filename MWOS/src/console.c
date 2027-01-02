@@ -18,7 +18,14 @@ void console_putchar(char c, uint32_t color)
     if (c == '\b')
     {
         if (cursor_x == 0)
-            return;
+        {
+            if (cursor_y < CHAR_HEIGHT)
+                return;
+
+            // step back onto the last column of the wrapped line above
+            cursor_y -= CHAR_HEIGHT;
+            cursor_x = (framebuffer_get_width() / CHAR_WIDTH) * CHAR_WIDTH;
+        }
         cursor_x -= CHAR_WIDTH;
         draw_char(cursor_x, cursor_y, 0x7F, 0x00000000);
         return;
@@ -31,7 +38,7 @@ void console_putchar(char c, uint32_t color)
         return;
     }
 
-    if (cursor_x >= framebuffer_get_width())
+    if (cursor_x + CHAR_WIDTH > framebuffer_get_width())
     {
         cursor_x = 0;
         cursor_y += CHAR_HEIGHT;

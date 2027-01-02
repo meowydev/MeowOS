@@ -4,6 +4,7 @@
 
 #include "keyboard.h"
 #include <mwboot.h>
+#include "src/io.h"
 
 static const char keymap[128] = {
     [0x02] = '1', [0x03] = '2', [0x04] = '3',
@@ -57,16 +58,7 @@ static const char keymap_shift[128] = {
 
 static bool shift_pressed = false;
 
-static uint8_t inb(uint16_t port)
-{
-    uint8_t value;
 
-    __asm__ volatile ("inb %1, %0"
-                      : "=a"(value)
-                      : "Nd"(port));
-
-    return value;
-}
 
 static bool keyboard_has_data(void)
 {

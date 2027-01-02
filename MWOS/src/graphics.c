@@ -8,7 +8,7 @@
 #include "debug.h"
 
 static volatile uint32_t* framebuffer;
-static int64_t screen_height;
+static uint64_t screen_height;
 static uint64_t screen_width;
 static uint64_t stride;
 static bool init = false;

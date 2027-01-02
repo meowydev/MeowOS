@@ -7,7 +7,7 @@
 
 #include <mwboot.h>
 
-typedef void (*MashCommandHandler)(void);
+typedef void (*MashCommandHandler)(int argc, char **argv);
 
 typedef struct
 {

@@ -13,16 +13,49 @@
 static char input_buffer[256];
 static uint64_t input_length = 0;
 
-static void mash_execute(const char* command)
+static void mash_execute(char* command)
 {
     if (command == NULL || command[0] == '\0')
         return;
 
+    char *argv[16];
+    int argc = 0;
+    char *p = command;
+
+    while (*p != '\0' && argc < 16)
+    {
+        while (*p == ' ')
+        {
+           p++;
+        }
+
+        if (*p == '\0')
+            break;
+
+        argv[argc] = p;
+
+        argc++;
+
+        while (*p != ' ' && *p != '\0')
+            p++;
+
+        if (*p == ' ')
+        {
+            *p = '\0';
+            p++;
+        }
+    }
+
+    if (argc == 0)
+    {
+        return;
+    }
+
     for (size_t i = 0; i < command_count; i++)
     {
-        if (streql(command, commands[i].name))
+        if (streql(argv[0], commands[i].name))
         {
-            commands[i].handler();
+            commands[i].handler(argc, argv);
             return;
         }
     }
