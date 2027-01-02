@@ -1,11 +1,11 @@
-# MeowOS Whisker
-MeowOS Whisker 1.x.x
+#  meowOS Whisker
+ meowOS Whisker 1.x.x
 
 ## What is MeowOS?
 Its a custom OS that was built to be customizable and extensible.
 
 ## What cool do we have?
-TODO
+
 
 ## Versioning and naming
 We use semantic versioning for MeowOS. The versioning scheme follows the format `MAJOR.MINOR.PATCH`, where:
